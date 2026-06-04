@@ -26,7 +26,9 @@ function showMessage(text, type)
 async function loadAppointments() {
 
     try {
-        const response = await fetch("api.php");
+        const response = await fetch("api.php", {
+                headers: {"X-CSRF-Token": csrfToken}
+                });
 
         const result = await response.json();
 
@@ -104,6 +106,8 @@ async function saveAppointment(e) {
 
     const id = document.getElementById("appointment_id").value;
 
+    const method = id ? "PUT" : "POST";
+
     const data = {
 
         id: id,
@@ -122,8 +126,6 @@ async function saveAppointment(e) {
 
         csrf_token:csrfToken
     };
-
-    const method = id ? "PUT" : "POST";
 
     try {
         const response =
@@ -172,7 +174,9 @@ async function saveAppointment(e) {
 
 async function editAppointment(id){
 
-    const response = await fetch("api.php");
+    const response = await fetch("api.php",{
+             headers: {"X-CSRF-Token": csrfToken}
+           });
 
     const result = await response.json();
 
