@@ -18,7 +18,6 @@ if(isset($_GET['action']) &&
     }
 
 header("Content-Type: application/json");
-$headerCsrf = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
 
 include "config.php";
 
@@ -29,15 +28,15 @@ $method = $_SERVER['REQUEST_METHOD'];
 //GET
     if ($method === "GET") 
     {
-        if (!isset($_SESSION['csrf_token']) ||
-                $headerCsrf !== $_SESSION['csrf_token'])
-            {
-                echo json_encode([
-                    "success" => false,
-                    "message" => "Invalid CSRF Token"
-                ]);
-                exit;
-            }
+        // if (!isset($_SESSION['csrf_token']) ||
+        //         $headerCsrf !== $_SESSION['csrf_token'])
+        //     {
+        //         echo json_encode([
+        //             "success" => false,
+        //             "message" => "Invalid CSRF Token"
+        //         ]);
+        //         exit;
+        //     }
         $sql ="SELECT * FROM appointments ORDER BY id DESC";
 
         $result = mysqli_query($conn, $sql);

@@ -1,4 +1,4 @@
-let csrfToken ="";
+
 const form = document.getElementById("appointmentForm");
 const table = document.getElementById("appointmentTable");
 const message = document.getElementById("message");
@@ -8,7 +8,7 @@ window.onload = async() => {
 
             const result = await response.json(); 
 
-            csrfToken = result.csrf_token;
+            document.getElementById("csrf_token").value = result.csrf_token;
 
             loadAppointments();     //fetch all appointments
         };
@@ -26,9 +26,7 @@ function showMessage(text, type)
 async function loadAppointments() {
 
     try {
-        const response = await fetch("api.php", {
-                headers: {"X-CSRF-Token": csrfToken}
-                });
+        const response = await fetch("api.php");
 
         const result = await response.json();
 
@@ -124,8 +122,8 @@ async function saveAppointment(e) {
 
         appointment_time: document.getElementById("appointment_time").value,
 
-        csrf_token:csrfToken
-    };
+        csrf_token: document.getElementById("csrf_token").value   
+     };
 
     try {
         const response =
@@ -174,9 +172,7 @@ async function saveAppointment(e) {
 
 async function editAppointment(id){
 
-    const response = await fetch("api.php",{
-             headers: {"X-CSRF-Token": csrfToken}
-           });
+    const response = await fetch("api.php");
 
     const result = await response.json();
 
@@ -214,7 +210,7 @@ async function deleteAppointment(id){
 
             body: JSON.stringify({
                 id: id,
-                csrf_token: csrfToken
+                csrf_token: document.getElementById("csrf_token").value 
             })
         }
     );
@@ -240,7 +236,7 @@ async function changeStatus(id,status)
             body: JSON.stringify({
                 id:id,
                 status:status,
-                csrf_token: csrfToken
+                csrf_token: document.getElementById("csrf_token").value 
             })
         }
     );
